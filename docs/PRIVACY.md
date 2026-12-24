@@ -12,7 +12,7 @@ Privacidad por diseño: la plataforma funciona sin cuentas, sin servidor propio 
 | Copia del progreso anterior a esta web | `localStorage['efl-premigration']`: una sola copia, que nunca cambia | Borrar los datos del sitio en el navegador |
 | Idioma del sitio | `localStorage['efl-lang']` | Borrar los datos del sitio en el navegador |
 
-Esta web y la dirección anterior del curso (`/latent-frontiers/english/`) están en el mismo origen y comparten estos datos: borrarlos en una los borra en las dos. Ver [MIGRATION.md](MIGRATION.md).
+La dirección anterior del curso (`/latent-frontiers/english/`) redirige a esta web. Las dos están en el mismo origen y usan los mismos datos: borrarlos los borra para las dos. Ver [MIGRATION.md](MIGRATION.md).
 
 No se pide nombre, correo ni ningún dato personal. Lo que el estudiante escribe en los ejercicios (p. ej. su presentación) se guarda solo localmente, recortado a 2000 caracteres por actividad.
 

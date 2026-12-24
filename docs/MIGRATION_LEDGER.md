@@ -1,6 +1,6 @@
 # Migration ledger
 
-Source: `Laverde97/latent-frontiers`, tag `efl-v1.0.0-beta.1` (`ac30d81`). Started and published on 2026-12-24. The plan and the safeguards are in [MIGRATION.md](MIGRATION.md).
+Source: `Laverde97/latent-frontiers`, tag `efl-v1.0.0-beta.1` (`ac30d81`). Started, published and closed on 2026-12-24. The plan and the safeguards are in [MIGRATION.md](MIGRATION.md).
 
 | Stage | State | Evidence |
 |---|---|---|
@@ -11,7 +11,10 @@ Source: `Laverde97/latent-frontiers`, tag `efl-v1.0.0-beta.1` (`ac30d81`). Start
 | 5. Documentation | Done | Relative links checked |
 | 6. Local verification | Done | 320 browser, 146 unit and 18 database tests; 156 sessions and 876 steps |
 | 7. Publication | Done | Website, 335 of 335 files identical to the commit; 23 screens, five exams and the shared progress checked on the real address; pre-release [v1.0.0-beta.1](https://github.com/Laverde97/english-fluency-lab/releases/tag/v1.0.0-beta.1) |
-| 8. Card and redirect on the earlier site | Prepared and tested locally, not active | Waiting for the author's approval. The earlier site hasn't changed |
+| 8. Project card and menu link on the earlier site | Done | [Pull request 23](https://github.com/Laverde97/latent-frontiers/pull/23), `a934a7d` |
+| 9. Redirect from the earlier address | Done | [Pull request 24](https://github.com/Laverde97/latent-frontiers/pull/24), `f68f708`. On the real address: 204 of 204 earlier links open the same screen (every screen, 156 lessons, 30 scenes) with no loop; progress, two profiles, review history and a recording unchanged; the 323 earlier application and content files identical |
+
+**State: complete.** English Fluency Lab is developed, tested and published only from this repository. What is still pending is outside the migration: review by a teacher, and the removal of the old files from the earlier site.
 
 ## Found and corrected on the way
 

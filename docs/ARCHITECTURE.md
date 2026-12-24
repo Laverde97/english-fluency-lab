@@ -32,7 +32,7 @@ flowchart LR
 
 ## Decisions
 
-- **Addresses use the query string**, for example `?view=lesson&id=w05-l1`. Links to the earlier address keep the same parameters.
+- **Addresses use the query string**, for example `?view=lesson&id=w05-l1`. The earlier address redirects here with the same parameters, so these names must not change.
 - **Relative paths** from each module, so the site works under any folder.
 - **The same validation** runs in the browser and in the tests (`app/core/content.js`).
 - **Text is inserted as text**, never as HTML, and a test enforces it.
