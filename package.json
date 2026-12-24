@@ -1,0 +1,36 @@
+{
+  "name": "english-fluency-lab",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Interactive English course for Spanish speakers, A1 to C1. The website itself needs no compilation; these are its tools and tests.",
+  "scripts": {
+    "start": "node tests/serve.js",
+    "build": "node tools/build-site.mjs",
+    "content": "node tools/build-content.mjs",
+    "validate": "node tests/validate-content.js && node tests/audit-course.mjs --check",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:db": "node --test tests/db/*.test.js",
+    "test:e2e": "playwright test --config tests/playwright.config.js",
+    "test:sessions": "node tests/all-sessions.mjs",
+    "verify:supabase": "node tests/verify-supabase.js",
+    "check:site": "node tests/check-site.mjs && node tests/check-links.mjs",
+    "test": "npm run validate && npm run test:unit && npm run test:db"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@electric-sql/pglite": "0.5.17",
+    "@playwright/test": "1.59.1",
+    "@supabase/supabase-js": "2.119.2"
+  },
+  "version": "1.0.0-beta.1",
+  "homepage": "https://laverde97.github.io/english-fluency-lab/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Laverde97/english-fluency-lab.git"
+  },
+  "author": "Juan Sebastián Laverde Chunza",
+  "engines": {
+    "node": ">=22"
+  }
+}
