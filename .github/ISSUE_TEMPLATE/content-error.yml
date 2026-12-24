@@ -1,0 +1,32 @@
+name: Mistake in the course / Error en el curso
+description: A wrong answer, an unnatural sentence, a translation, a video or a sound problem.
+title: "Error: "
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Puedes escribir en español o en inglés. No incluyas datos personales: este aviso es público.
+        You can write in Spanish or English. Don't include personal data: this report is public.
+  - type: input
+    id: where
+    attributes:
+      label: Dónde / Where
+      description: Nivel, semana, lección y paso, o la dirección de la página. / Level, week, lesson and step, or the page address.
+      placeholder: "A2, week 5, lesson 1, step 2"
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué está mal / What is wrong
+      description: Copia la frase o la pregunta. / Copy the sentence or the question.
+    validations: { required: true }
+  - type: textarea
+    id: fix
+    attributes:
+      label: Qué esperabas o cómo lo corregirías / What you expected or how you would fix it
+  - type: input
+    id: device
+    attributes:
+      label: Dispositivo y navegador, si es un fallo técnico / Device and browser, for a technical problem
+      placeholder: "Android, Chrome"

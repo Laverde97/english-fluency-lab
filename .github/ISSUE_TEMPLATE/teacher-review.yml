@@ -1,0 +1,23 @@
+name: Teacher review / Revisión docente
+description: For qualified English teachers who want to review a week, an exam or a level.
+title: "Review: "
+labels: [teacher-review]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. No part of the course has been reviewed by a teacher yet, so any scope helps. This issue is public: share only what you are happy to publish.
+        Gracias. Ninguna parte del curso ha sido revisada todavía por un docente. Este aviso es público: comparte solo lo que quieras publicar.
+  - type: input
+    id: scope
+    attributes: { label: "What you would like to review / Qué te gustaría revisar", placeholder: "B1, week 9" }
+    validations: { required: true }
+  - type: textarea
+    id: background
+    attributes: { label: "Relevant teaching background / Experiencia docente relevante" }
+    validations: { required: true }
+  - type: dropdown
+    id: credit
+    attributes:
+      label: How would you like to be credited? / ¿Cómo quieres aparecer?
+      options: ["By name / Con mi nombre", "Without my name / Sin mi nombre", "Decide later / Lo decidiré después"]
