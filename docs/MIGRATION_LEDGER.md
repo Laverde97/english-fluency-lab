@@ -10,8 +10,8 @@ Source: `Laverde97/latent-frontiers`, tag `efl-v1.0.0-beta.1` (`ac30d81`). Start
 | 4. Progress | Done | The real earlier application and this one on one origin: progress, profiles and recordings available, simultaneous work merged, copy and restore |
 | 5. Documentation | Done | Relative links checked |
 | 6. Local verification | Done | 320 browser, 146 unit and 18 database tests; 156 sessions and 876 steps |
-| 7. Publication | See the [actions](https://github.com/Laverde97/english-fluency-lab/actions) and the [releases](https://github.com/Laverde97/english-fluency-lab/releases) | |
-| 8. Card and redirect on the earlier site | Pending the author's approval | The earlier site hasn't changed |
+| 7. Publication | Done | Website, 335 of 335 files identical to the commit; 23 screens, five exams and the shared progress checked on the real address; pre-release [v1.0.0-beta.1](https://github.com/Laverde97/english-fluency-lab/releases/tag/v1.0.0-beta.1) |
+| 8. Card and redirect on the earlier site | Prepared and tested locally, not active | Waiting for the author's approval. The earlier site hasn't changed |
 
 ## Found and corrected on the way
 

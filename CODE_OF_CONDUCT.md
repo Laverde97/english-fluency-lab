@@ -22,6 +22,6 @@ In issues, pull requests, discussions and any other space of the project, and wh
 
 ## If something happens
 
-Contact the maintainer privately through the links on the [About page](https://laverde97.github.io/english-fluency-lab/about.html). You can also use GitHub's own tool to [report content](https://docs.github.com/en/communities/maintaining-your-community-on-github/reporting-abuse-or-spam). Reports are treated with discretion.
+Contact the maintainer privately through the links on the [About page](https://laverde97.github.io/english-fluency-lab/about.html). You can also use GitHub's own tool to [report content](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam). Reports are treated with discretion.
 
 The maintainer can edit or remove contributions, give a warning, or block someone for a time or permanently, depending on how serious the behaviour is.
