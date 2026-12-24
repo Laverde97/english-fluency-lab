@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use English Fluency Lab, please cite it as below."
+title: "English Fluency Lab"
+type: software
+abstract: >-
+  Free, interactive English course for Spanish speakers, from A1 to C1, with
+  spaced repetition, speaking practice and indicative assessments. Experimental
+  beta, pending review by a qualified teacher.
+authors:
+  - family-names: "Laverde Chunza"
+    given-names: "Juan Sebastián"
+version: "1.0.0-beta.1"
+date-released: "2026-12-24"
+url: "https://laverde97.github.io/english-fluency-lab/"
+repository-code: "https://github.com/Laverde97/english-fluency-lab"
+license:
+  - MIT
+  - CC-BY-NC-SA-4.0
+keywords:
+  - English language learning
+  - spaced repetition
+  - CEFR
+  - educational technology
