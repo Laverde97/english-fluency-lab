@@ -29,7 +29,8 @@ jobs:
       - run: npm run build && npm run check:site
 
   browser:
-    runs-on: ubuntu-latest
+    # Playwright 1.59 doesn't support Ubuntu 26.04 (ubuntu-latest) yet
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
