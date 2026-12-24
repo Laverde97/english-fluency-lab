@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licencias y atribuciones · English Fluency Lab</title>
+<meta name="description" content="Licencias del contenido y del software de English Fluency Lab, y atribuciones de los vídeos.">
+<meta name="author" content="Juan Sebastián Laverde Chunza">
+<meta name="theme-color" content="#0B6E69">
+<link rel="canonical" href="https://laverde97.github.io/english-fluency-lab/licences.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Fluency Lab">
+<meta property="og:title" content="Licencias y atribuciones · English Fluency Lab">
+<meta property="og:description" content="Licencias del contenido y del software de English Fluency Lab, y atribuciones de los vídeos.">
+<meta property="og:url" content="https://laverde97.github.io/english-fluency-lab/licences.html">
+<meta property="og:image" content="https://laverde97.github.io/english-fluency-lab/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="English Fluency Lab: learn English from A1 to C1. Beta 1.0">
+<meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="app/styles/efl.css">
+<script>
+/* before the first paint: the stored language (the first time, the one chosen
+   on the author's site, where the course used to live) and the inner layout */
+(function () {
+  var d = document.documentElement;
+  try {
+    var s = window.localStorage;
+    var l = s.getItem('efl-lang') || s.getItem('lf-site-lang');
+    if (l === 'en' || l === 'es') { d.lang = l; if (!s.getItem('efl-lang')) { s.setItem('efl-lang', l); } }
+  } catch (e) { /* storage closed */ }
+  var v = new URLSearchParams(location.search).get('view');
+  if (v && v !== 'dashboard') { d.classList.add('efl-inside'); }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="licences.html#content"><span data-lang="es" lang="es">Ir al contenido</span><span data-lang="en" lang="en">Skip to content</span></a>
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="36" height="36">English Fluency Lab <small>Beta 1.0</small></a>
+    <nav class="site-nav" aria-label="Sitio" data-label-es="Sitio" data-label-en="Site">
+      <a href="./"><span data-lang="es" lang="es">Curso</span><span data-lang="en" lang="en">Course</span></a>
+      <a href="about.html"><span data-lang="es" lang="es">Proyecto</span><span data-lang="en" lang="en">About</span></a>
+      <a href="https://github.com/Laverde97/english-fluency-lab">GitHub</a>
+      <button type="button" class="lang" data-testid="lang" aria-label="EN: switch to English">EN</button>
+    </nav>
+  </div>
+</header>
+<main class="page" id="content">
+<article class="prose" data-lang="es" lang="es">
+<h1>Licencias y atribuciones</h1>
+<h2>Cómo elegimos el contenido audiovisual</h2>
+<ul>
+<li><strong>Producción propia.</strong> Las escenas de Cinema English aún no tienen grabación. Cuando la tengan, participarán personas adultas que autoricen por escrito el uso de su imagen y su voz para este curso: alojarlas, mostrarlas, dividirlas en frases y subtitularlas.</li>
+<li><strong>Licencias abiertas compatibles (complemento).</strong> Solo vídeos y audios cuya licencia permita alojarlos, adaptarlos (cortar frases y subtitular) y mostrarlos aquí, verificada archivo por archivo en su fuente. No usamos licencias «sin obras derivadas» (ND). Indicamos autor, título, fuente, licencia y cambios realizados.</li>
+<li><strong>Vídeos oficiales insertados.</strong> Algunas actividades muestran un vídeo de VOA Learning English o una charla TED en el reproductor de su propio editor, y solo cuando lo pides. No alojamos, cortamos ni subtitulamos esos vídeos, ni copiamos su transcripción: las preguntas son nuestras. VOA declara su material de Learning English de dominio público, salvo el de agencias. Las charlas son © TED. Ni VOA ni TED participan en este curso ni lo avalan.</li>
+<li><strong>No usamos películas, series ni programas protegidos.</strong> Un aviso de «uso educativo» no sustituye una autorización, y poder insertar un vídeo no autoriza a dividirlo ni a subtitularlo.</li>
+</ul>
+<h2>Voces sintéticas e ilustraciones</h2>
+<ul>
+<li>Mientras una escena no tiene grabación autorizada, las frases las lee la <strong>síntesis de voz de tu navegador</strong>. Las voces dependen de tu sistema. Algunas se generan en tu dispositivo; otras, en línea: en ese caso, el navegador envía la frase a su fabricante.</li>
+<li>Las ilustraciones de las escenas son originales de este proyecto.</li>
+<li>Las lecciones, los diálogos y los exámenes son originales y se escribieron con ayuda de IA. Ningún docente los ha revisado todavía.</li>
+</ul>
+<h2>Licencia del curso</h2>
+<ul>
+<li><strong>Contenido educativo original:</strong> © 2026 Juan Sebastián Laverde Chunza, English Fluency Lab. Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional</a> (CC BY-NC-SA 4.0). Puedes usarlo y adaptarlo gratis si citas la autoría, compartes tus versiones con la misma licencia y no lo usas con fines comerciales. Para venderlo o redistribuirlo comercialmente necesitas permiso escrito.</li>
+<li><strong>Software:</strong> licencia <a href="LICENSE">MIT</a>.</li>
+<li><strong>Vídeos y demás material de terceros:</strong> no están incluidos en estas licencias; se rigen por las condiciones de sus titulares.</li>
+<li>El <a href="LICENSE-CONTENT.txt">archivo de licencia</a> detalla qué cubre y qué contenido inicial se publicó antes con licencia MIT.</li>
+</ul>
+<h2>Software incluido en el sitio</h2>
+<ul>
+<li><a href="https://github.com/supabase/supabase-js">supabase-js</a> (licencia MIT), solo para la cuenta opcional.</li>
+</ul>
+<h2>Retirar o corregir contenido</h2>
+<p>Si apareces en un vídeo o eres titular de un material y quieres retirarlo o corregir su atribución, escríbenos a través de los enlaces de contacto de la página <a href="about.html">Proyecto</a>. Lo retiraremos mientras lo revisamos.</p>
+</article>
+<article class="prose" data-lang="en" lang="en">
+<h1>Licences and attributions</h1>
+<h2>How we choose audiovisual content</h2>
+<ul>
+<li><strong>Our own productions.</strong> Cinema English scenes have no recordings yet. When they do, they will feature adults who give written permission to use their image and voice for this course: to host, show, split into lines and subtitle them.</li>
+<li><strong>Compatible open licences (complement).</strong> Only videos and audio whose licence allows hosting, adapting (cutting lines, subtitling) and showing them here, verified file by file at the source. No "no-derivatives" (ND) licences. We credit author, title, source, licence and changes made.</li>
+<li><strong>Embedded official videos.</strong> Some activities show a VOA Learning English video or a TED talk in its publisher's own player, and only when you ask for it. We don't host, cut or subtitle those videos, or copy their transcripts: the questions are ours. VOA states that its Learning English material is in the public domain, except agency content. The talks are © TED. Neither VOA nor TED takes part in or endorses this course.</li>
+<li><strong>No protected films, series or shows.</strong> An "educational use" notice is not permission, and being able to embed a video does not allow splitting or subtitling it.</li>
+</ul>
+<h2>Synthetic voices and illustrations</h2>
+<ul>
+<li>Until a scene has an authorised recording, lines are read by <strong>your browser's speech synthesis</strong>. The voices depend on your system. Some run on your device; others are generated online, and then the browser sends the line to its vendor.</li>
+<li>Scene illustrations are original works of this project.</li>
+<li>The lessons, dialogues and exams are original and were written with AI assistance. No teacher has reviewed them yet.</li>
+</ul>
+<h2>Licence of the course</h2>
+<ul>
+<li><strong>Original educational content:</strong> © 2026 Juan Sebastián Laverde Chunza, English Fluency Lab. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a> (CC BY-NC-SA 4.0). You can use and adapt it for free if you give credit, share your versions under the same licence and don't use it commercially. Selling it or redistributing it commercially needs written permission.</li>
+<li><strong>Software:</strong> <a href="LICENSE">MIT License</a>.</li>
+<li><strong>Videos and other third-party material:</strong> not covered by these licences; their owners' terms apply.</li>
+<li>The <a href="LICENSE-CONTENT.txt">licence file</a> says exactly what is covered and which early content was published under the MIT License.</li>
+</ul>
+<h2>Software included in the site</h2>
+<ul>
+<li><a href="https://github.com/supabase/supabase-js">supabase-js</a> (MIT licence), only for the optional account.</li>
+</ul>
+<h2>Removing or correcting content</h2>
+<p>If you appear in a video or hold the rights to a material and want it removed or its credit corrected, contact us through the links on the <a href="about.html">About</a> page. We will take it down while we review it.</p>
+</article>
+<div class="prose" id="efl-licenses"></div>
+<script type="module" src="app/ui/licenses-page.js"></script>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__in">
+    <div>
+      <p>© 2026 Juan Sebastián Laverde Chunza · <span data-lang="es" lang="es">Fundador y desarrollador</span><span data-lang="en" lang="en">Founder and developer</span></p>
+      <p><span data-lang="es" lang="es">Contenido</span><span data-lang="en" lang="en">Content</span>: <a href="licences.html">CC BY-NC-SA 4.0</a> · <span data-lang="es" lang="es">Software</span><span data-lang="en" lang="en">Software</span>: <a href="licences.html">MIT</a></p>
+    </div>
+    <ul>
+      <li><a href="about.html"><span data-lang="es" lang="es">Proyecto</span><span data-lang="en" lang="en">About</span></a></li>
+      <li><a href="privacy.html"><span data-lang="es" lang="es">Privacidad</span><span data-lang="en" lang="en">Privacy</span></a></li>
+      <li><a href="licences.html" aria-current="page"><span data-lang="es" lang="es">Licencias</span><span data-lang="en" lang="en">Licences</span></a></li>
+      <li><a href="https://github.com/Laverde97/english-fluency-lab/issues/new?template=content-error.yml"><span data-lang="es" lang="es">Avisar de un error</span><span data-lang="en" lang="en">Report a mistake</span></a></li>
+      <li><a href="https://laverde97.github.io/latent-frontiers/"><span data-lang="es" lang="es">Web académica del autor</span><span data-lang="en" lang="en">Author's academic website</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>

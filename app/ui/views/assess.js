@@ -1,7 +1,7 @@
 /* =========================================================================
    assess.js — optional placement diagnostic and per-week assessments.
 
-   Placement rules (transparent, see _docs/ASSESSMENT.md):
+   Placement rules (transparent, see docs/ASSESSMENT.md):
      share(level) = points / items at that level (1st try = 1, 2nd = 0.5)
      A1 < 0.6                      -> range Pre-A1–A1, start Week 1
      A1 >= 0.6 and A2 < 0.6        -> range A1, start Week 1 (faster pace)

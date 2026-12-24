@@ -2,7 +2,7 @@
    config.js — public configuration for optional personal accounts.
 
    Leave both values empty and the site works exactly as before (guest mode
-   only). To enable accounts, follow english/_docs/SUPABASE_SETUP.md and
+   only). To enable accounts, follow docs/SUPABASE_SETUP.md and
    paste the project URL and the PUBLIC anon (publishable) key.
 
    The anon key is designed to be public: every table is protected by Row

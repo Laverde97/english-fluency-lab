@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="/english-fluency-lab/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada · English Fluency Lab</title>
+<meta name="description" content="Esta página no existe.">
+<meta name="author" content="Juan Sebastián Laverde Chunza">
+<meta name="theme-color" content="#0B6E69">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Fluency Lab">
+<meta property="og:title" content="Página no encontrada · English Fluency Lab">
+<meta property="og:description" content="Esta página no existe.">
+<meta property="og:url" content="https://laverde97.github.io/english-fluency-lab/404.html">
+<meta property="og:image" content="https://laverde97.github.io/english-fluency-lab/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="English Fluency Lab: learn English from A1 to C1. Beta 1.0">
+<meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="app/styles/efl.css">
+<script>
+/* before the first paint: the stored language (the first time, the one chosen
+   on the author's site, where the course used to live) and the inner layout */
+(function () {
+  var d = document.documentElement;
+  try {
+    var s = window.localStorage;
+    var l = s.getItem('efl-lang') || s.getItem('lf-site-lang');
+    if (l === 'en' || l === 'es') { d.lang = l; if (!s.getItem('efl-lang')) { s.setItem('efl-lang', l); } }
+  } catch (e) { /* storage closed */ }
+  var v = new URLSearchParams(location.search).get('view');
+  if (v && v !== 'dashboard') { d.classList.add('efl-inside'); }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="404.html#content"><span data-lang="es" lang="es">Ir al contenido</span><span data-lang="en" lang="en">Skip to content</span></a>
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="36" height="36">English Fluency Lab <small>Beta 1.0</small></a>
+    <nav class="site-nav" aria-label="Sitio" data-label-es="Sitio" data-label-en="Site">
+      <a href="./"><span data-lang="es" lang="es">Curso</span><span data-lang="en" lang="en">Course</span></a>
+      <a href="about.html"><span data-lang="es" lang="es">Proyecto</span><span data-lang="en" lang="en">About</span></a>
+      <a href="https://github.com/Laverde97/english-fluency-lab">GitHub</a>
+      <button type="button" class="lang" data-testid="lang" aria-label="EN: switch to English">EN</button>
+    </nav>
+  </div>
+</header>
+<main class="page" id="content">
+<article class="prose" data-lang="es" lang="es">
+<h1>No encontramos esa página</h1>
+<p>Puede que la dirección haya cambiado. Tu progreso no se ha perdido.</p>
+<p><a href="./">Ir al curso</a> · <a href="./?view=path">Ver la ruta A1–C1</a></p>
+</article>
+<article class="prose" data-lang="en" lang="en">
+<h1>We can't find that page</h1>
+<p>The address may have changed. Your progress is not lost.</p>
+<p><a href="./">Go to the course</a> · <a href="./?view=path">See the A1–C1 path</a></p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__in">
+    <div>
+      <p>© 2026 Juan Sebastián Laverde Chunza · <span data-lang="es" lang="es">Fundador y desarrollador</span><span data-lang="en" lang="en">Founder and developer</span></p>
+      <p><span data-lang="es" lang="es">Contenido</span><span data-lang="en" lang="en">Content</span>: <a href="licences.html">CC BY-NC-SA 4.0</a> · <span data-lang="es" lang="es">Software</span><span data-lang="en" lang="en">Software</span>: <a href="licences.html">MIT</a></p>
+    </div>
+    <ul>
+      <li><a href="about.html"><span data-lang="es" lang="es">Proyecto</span><span data-lang="en" lang="en">About</span></a></li>
+      <li><a href="privacy.html"><span data-lang="es" lang="es">Privacidad</span><span data-lang="en" lang="en">Privacy</span></a></li>
+      <li><a href="licences.html"><span data-lang="es" lang="es">Licencias</span><span data-lang="en" lang="en">Licences</span></a></li>
+      <li><a href="https://github.com/Laverde97/english-fluency-lab/issues/new?template=content-error.yml"><span data-lang="es" lang="es">Avisar de un error</span><span data-lang="en" lang="en">Report a mistake</span></a></li>
+      <li><a href="https://laverde97.github.io/latent-frontiers/"><span data-lang="es" lang="es">Web académica del autor</span><span data-lang="en" lang="en">Author's academic website</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>

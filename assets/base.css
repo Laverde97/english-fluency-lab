@@ -1,0 +1,110 @@
+/* English Fluency Lab: identity, page frame and plain HTML elements.
+   The course has its own styles in app/styles/efl.css. */
+:root {
+  --c-brand: #0B6E69;
+  --c-brand-dark: #084C4A;
+  --c-accent: #1B8F88;
+  --c-warm: #E8973A;
+  --c-heading: #0C2B33;
+  --c-quiet: #4A4E7C;
+  --c-ink: #17212B;
+  --c-text: #2E3A44;
+  --c-muted: #5B6673;
+  --c-line: #DCE6E6;
+  --c-surface: #F5F9F9;
+  --c-tint: #E0F2F0;
+  --c-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --c-sans: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+/* plain elements */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font-family: var(--c-sans); font-size: 1rem; line-height: 1.55; color: var(--c-text); background: #fff; }
+h1, h2, h3, h4, h5, h6 { margin: 0 0 0.5rem; font-weight: 600; line-height: 1.25; color: var(--c-heading); }
+h1 { font-size: 2.1rem; } h2 { font-size: 1.6rem; } h3 { font-size: 1.35rem; } h4 { font-size: 1.15rem; } h5 { font-size: 1.05rem; } h6 { font-size: 1rem; }
+p, ul, ol, dl, table { margin: 0 0 1rem; }
+ul, ol { padding-left: 2rem; }
+dt { font-weight: 700; } dd { margin: 0 0 0.5rem; }
+:where(a) { color: var(--c-brand); text-underline-offset: 0.15em; }
+/* no weight, so links that look like buttons keep their own colour */
+:where(a:hover) { color: var(--c-brand-dark); }
+img, svg { max-width: 100%; vertical-align: middle; }
+table { border-collapse: collapse; }
+caption { text-align: left; color: var(--c-muted); padding: 0.5rem 0; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; }
+label { display: inline-block; }
+input, button, select, textarea { margin: 0; font: inherit; line-height: inherit; }
+button, select { text-transform: none; } button, summary, [role="button"] { cursor: pointer; }
+textarea { resize: vertical; }
+iframe { border: 0; }
+code { font-size: 0.9em; }
+hr { border: 0; border-top: 1px solid var(--c-line); margin: 1.5rem 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; border-radius: 4px; }
+
+/* one language at a time; without JavaScript, Spanish */
+html[lang="es"] [data-lang="en"], html[lang="en"] [data-lang="es"] { display: none !important; }
+
+.skip { position: absolute; left: 0.5rem; top: -4rem; padding: 0.6rem 1rem; background: #fff; border: 2px solid var(--c-brand); border-radius: 8px; z-index: 10; }
+.skip:focus { top: 0.5rem; }
+
+/* header */
+.site-header { border-bottom: 1px solid var(--c-line); background: #fff; }
+.site-header__in, .site-footer__in, .page { max-width: 74.5rem; margin: 0 auto; padding-inline: 1.25rem; }
+.site-header__in { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 1.25rem; min-height: 4rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.65rem; margin-right: auto; padding: 0.4rem 0; color: var(--c-heading); text-decoration: none; font-family: var(--c-serif); font-size: 1.15rem; font-weight: 600; }
+.brand img { width: 2.25rem; height: 2.25rem; }
+.brand small { font-family: var(--c-sans); font-size: 0.72rem; font-weight: 600; color: #7a4300; background: #fff4e0; border-radius: 999px; padding: 0.1rem 0.5rem; }
+.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0.1rem; }
+.site-nav a, .site-nav button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; border: 0; border-radius: 8px; background: none; color: var(--c-text); font-size: 0.95rem; text-decoration: none; }
+.site-nav a:hover, .site-nav button:hover { background: var(--c-surface); color: var(--c-brand-dark); }
+.site-nav a[aria-current="page"] { color: var(--c-brand); font-weight: 600; }
+.site-nav .lang { border: 1px solid var(--c-line); border-radius: 999px; font-weight: 600; margin-left: 0.3rem; min-width: 3.2rem; justify-content: center; }
+
+.page { padding-block: 1rem 2.5rem; }
+
+/* front page */
+.efl-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: center; margin: 1rem 0 1.75rem; }
+.efl-hero__title { font-family: var(--c-serif); font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.9rem); line-height: 1.15; margin-bottom: 0.6rem; }
+.efl-hero__motto { font-family: var(--c-serif); font-style: italic; color: var(--c-quiet); }
+.efl-hero__lead { font-size: 1.05rem; }
+.efl-hero__beta { grid-column: 1 / -1; margin: 0; padding: 0.7rem 1rem; border: 1px solid #8a4b00; border-radius: 10px; background: #fff4e0; color: var(--c-ink); font-size: 0.93rem; }
+.levels { display: flex; align-items: flex-end; gap: 0.5rem; height: 14rem; margin: 0; padding: 0; list-style: none; }
+.levels li { flex: 1 1 0; min-width: 0; height: var(--h); }
+.levels a { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding: 0.6rem 0.4rem; border-radius: 10px 10px 4px 4px; background: var(--c-tint); color: var(--c-brand-dark); text-align: center; text-decoration: none; font-size: 0.82rem; line-height: 1.3; }
+.levels a:hover { background: #cbe8e5; }
+.nw { white-space: nowrap; }
+.levels strong { font-size: 1.25rem; }
+.levels li:last-child a { background: var(--c-brand); color: #fff; }
+.levels li:last-child a:hover { background: var(--c-brand-dark); }
+@media (max-width: 760px) {
+  .efl-hero { grid-template-columns: minmax(0, 1fr); margin-top: 0.25rem; }
+  .levels { height: 10.5rem; gap: 0.3rem; }
+  .levels a { padding: 0.5rem 0.1rem; font-size: 0.74rem; }
+  .levels .nw { display: block; }
+  .site-nav { width: 100%; justify-content: flex-start; margin-left: -0.7rem; }
+  .site-nav .lang { margin-left: auto; margin-right: -0.7rem; }
+}
+/* the presentation belongs to the front page; inside the course, activities come first */
+.efl-inside .efl-hero { display: block; margin: 0; }
+.efl-inside .efl-hero > :not(.efl-hero__text), .efl-inside .efl-hero__text > :not(h1) { display: none !important; }
+.efl-inside .efl-hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* information pages */
+.prose { max-width: 46rem; margin: 1rem auto 0; }
+.prose h1 { font-family: var(--c-serif); font-size: clamp(1.7rem, 1.4rem + 1.5vw, 2.3rem); margin-bottom: 1rem; }
+.prose h2 { font-family: var(--c-serif); font-size: 1.35rem; margin: 2rem 0 0.6rem; }
+.prose li { margin-bottom: 0.4rem; }
+.prose table { width: 100%; } .prose th, .prose td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--c-line); }
+.prose .note { padding: 0.8rem 1rem; border-left: 4px solid var(--c-accent); background: var(--c-surface); }
+
+/* footer */
+.site-footer { border-top: 1px solid var(--c-line); background: var(--c-surface); font-size: 0.9rem; }
+.site-footer__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.5rem; }
+.site-footer p { margin: 0 0 0.35rem; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.site-footer a { display: inline-block; padding: 0.3rem 0; }
+@media print { .site-header, .site-footer, .efl-nav { display: none; } }

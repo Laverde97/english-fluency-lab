@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad · English Fluency Lab</title>
+<meta name="description" content="Qué datos guarda English Fluency Lab en tu navegador y cuándo sale algo de tu dispositivo.">
+<meta name="author" content="Juan Sebastián Laverde Chunza">
+<meta name="theme-color" content="#0B6E69">
+<link rel="canonical" href="https://laverde97.github.io/english-fluency-lab/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Fluency Lab">
+<meta property="og:title" content="Privacidad · English Fluency Lab">
+<meta property="og:description" content="Qué datos guarda English Fluency Lab en tu navegador y cuándo sale algo de tu dispositivo.">
+<meta property="og:url" content="https://laverde97.github.io/english-fluency-lab/privacy.html">
+<meta property="og:image" content="https://laverde97.github.io/english-fluency-lab/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="English Fluency Lab: learn English from A1 to C1. Beta 1.0">
+<meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="app/styles/efl.css">
+<script>
+/* before the first paint: the stored language (the first time, the one chosen
+   on the author's site, where the course used to live) and the inner layout */
+(function () {
+  var d = document.documentElement;
+  try {
+    var s = window.localStorage;
+    var l = s.getItem('efl-lang') || s.getItem('lf-site-lang');
+    if (l === 'en' || l === 'es') { d.lang = l; if (!s.getItem('efl-lang')) { s.setItem('efl-lang', l); } }
+  } catch (e) { /* storage closed */ }
+  var v = new URLSearchParams(location.search).get('view');
+  if (v && v !== 'dashboard') { d.classList.add('efl-inside'); }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="privacy.html#content"><span data-lang="es" lang="es">Ir al contenido</span><span data-lang="en" lang="en">Skip to content</span></a>
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="36" height="36">English Fluency Lab <small>Beta 1.0</small></a>
+    <nav class="site-nav" aria-label="Sitio" data-label-es="Sitio" data-label-en="Site">
+      <a href="./"><span data-lang="es" lang="es">Curso</span><span data-lang="en" lang="en">Course</span></a>
+      <a href="about.html"><span data-lang="es" lang="es">Proyecto</span><span data-lang="en" lang="en">About</span></a>
+      <a href="https://github.com/Laverde97/english-fluency-lab">GitHub</a>
+      <button type="button" class="lang" data-testid="lang" aria-label="EN: switch to English">EN</button>
+    </nav>
+  </div>
+</header>
+<main class="page" id="content">
+<article class="prose" data-lang="es" lang="es">
+<h1>Privacidad</h1>
+<p>El curso no pide cuenta, no usa publicidad y no añade analíticas ni rastreadores.</p>
+<h2>Qué se guarda y dónde</h2>
+<table><thead><tr><th>Dato</th><th>Dónde</th><th>Cómo borrarlo</th></tr></thead><tbody>
+<tr><td>Progreso, resultados, vocabulario y perfiles</td><td>En este navegador</td><td>Ajustes → Borrar todo mi progreso</td></tr>
+<tr><td>Copia de tu progreso anterior a esta web</td><td>En este navegador</td><td>Borrar los datos del sitio en el navegador</td></tr>
+<tr><td>Grabaciones, solo si eliges conservarlas</td><td>En este dispositivo</td><td>Ajustes → Borrar grabaciones</td></tr>
+<tr><td>Idioma elegido</td><td>En este navegador</td><td>Borrar los datos del sitio en el navegador</td></tr>
+</tbody></table>
+<p>Esta web y la dirección anterior del curso, en Latent Frontiers, comparten esos datos. Si los borras en una, se borran en las dos. Quien use tu mismo navegador puede verlos.</p>
+<h2>Cuándo sale algo de tu dispositivo</h2>
+<ul><li><strong>Vídeos.</strong> Al cargar uno, tu navegador se conecta con su editor (VOA, TED o YouTube), que aplica su propia política.</li><li><strong>Voces.</strong> Algunas voces del navegador se generan en línea: la frase se envía al fabricante del navegador.</li><li><strong>Reconocimiento de voz.</strong> Es opcional. Según el navegador, tu voz puede procesarse en los servidores de su fabricante.</li><li><strong>Alojamiento.</strong> La web está en GitHub Pages, que puede registrar datos técnicos como la dirección IP.</li></ul>
+<h2>Cuentas</h2>
+<p>El programa incluye cuentas opcionales, pero están desactivadas. Antes de activarlas se actualizará esta página.</p>
+<h2>Conserva tu progreso</h2>
+<p>Si borras los datos del navegador, pierdes el progreso. Expórtalo de vez en cuando en Ajustes.</p>
+</article>
+<article class="prose" data-lang="en" lang="en">
+<h1>Privacy</h1>
+<p>The course asks for no account, shows no advertising and adds no analytics or trackers.</p>
+<h2>What is stored, and where</h2>
+<table><thead><tr><th>Data</th><th>Where</th><th>How to delete it</th></tr></thead><tbody>
+<tr><td>Progress, results, vocabulary and profiles</td><td>In this browser</td><td>Settings → Delete all my progress</td></tr>
+<tr><td>Copy of your progress from before this website</td><td>In this browser</td><td>Clear the site data in the browser</td></tr>
+<tr><td>Recordings, only if you choose to keep them</td><td>On this device</td><td>Settings → Delete recordings</td></tr>
+<tr><td>Language you chose</td><td>In this browser</td><td>Clear the site data in the browser</td></tr>
+</tbody></table>
+<p>This website and the earlier address of the course, at Latent Frontiers, share those data. If you delete them in one, they are deleted in both. Anyone who uses your browser can see them.</p>
+<h2>When something leaves your device</h2>
+<ul><li><strong>Videos.</strong> When you load one, your browser connects to its publisher (VOA, TED or YouTube), whose own policy applies.</li><li><strong>Voices.</strong> Some browser voices are generated online: the line is sent to the browser's vendor.</li><li><strong>Speech recognition.</strong> It is optional. Depending on the browser, your voice may be processed on its vendor's servers.</li><li><strong>Hosting.</strong> The website is on GitHub Pages, which may log technical data such as the IP address.</li></ul>
+<h2>Accounts</h2>
+<p>The software includes optional accounts, but they are switched off. This page will be updated before they are activated.</p>
+<h2>Keep your progress</h2>
+<p>If you clear the browser's data, you lose your progress. Export it from time to time in Settings.</p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__in">
+    <div>
+      <p>© 2026 Juan Sebastián Laverde Chunza · <span data-lang="es" lang="es">Fundador y desarrollador</span><span data-lang="en" lang="en">Founder and developer</span></p>
+      <p><span data-lang="es" lang="es">Contenido</span><span data-lang="en" lang="en">Content</span>: <a href="licences.html">CC BY-NC-SA 4.0</a> · <span data-lang="es" lang="es">Software</span><span data-lang="en" lang="en">Software</span>: <a href="licences.html">MIT</a></p>
+    </div>
+    <ul>
+      <li><a href="about.html"><span data-lang="es" lang="es">Proyecto</span><span data-lang="en" lang="en">About</span></a></li>
+      <li><a href="privacy.html" aria-current="page"><span data-lang="es" lang="es">Privacidad</span><span data-lang="en" lang="en">Privacy</span></a></li>
+      <li><a href="licences.html"><span data-lang="es" lang="es">Licencias</span><span data-lang="en" lang="en">Licences</span></a></li>
+      <li><a href="https://github.com/Laverde97/english-fluency-lab/issues/new?template=content-error.yml"><span data-lang="es" lang="es">Avisar de un error</span><span data-lang="en" lang="en">Report a mistake</span></a></li>
+      <li><a href="https://laverde97.github.io/latent-frontiers/"><span data-lang="es" lang="es">Web académica del autor</span><span data-lang="en" lang="en">Author's academic website</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>

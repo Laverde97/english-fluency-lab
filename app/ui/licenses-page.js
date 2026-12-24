@@ -1,6 +1,6 @@
 /* =========================================================================
    licenses-page.js — attribution table of the licences page
-   (english/licencias.qmd).
+   (licences.html).
 
    Built from the data, so it can never drift from what the lab shows:
    every licensed scene video and recorded voice (collectAttributions).

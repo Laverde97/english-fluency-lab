@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre el proyecto · English Fluency Lab</title>
+<meta name="description" content="Qué es English Fluency Lab, quién lo hace, cómo se hizo y cómo participar.">
+<meta name="author" content="Juan Sebastián Laverde Chunza">
+<meta name="theme-color" content="#0B6E69">
+<link rel="canonical" href="https://laverde97.github.io/english-fluency-lab/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Fluency Lab">
+<meta property="og:title" content="Sobre el proyecto · English Fluency Lab">
+<meta property="og:description" content="Qué es English Fluency Lab, quién lo hace, cómo se hizo y cómo participar.">
+<meta property="og:url" content="https://laverde97.github.io/english-fluency-lab/about.html">
+<meta property="og:image" content="https://laverde97.github.io/english-fluency-lab/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="English Fluency Lab: learn English from A1 to C1. Beta 1.0">
+<meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="app/styles/efl.css">
+<script>
+/* before the first paint: the stored language (the first time, the one chosen
+   on the author's site, where the course used to live) and the inner layout */
+(function () {
+  var d = document.documentElement;
+  try {
+    var s = window.localStorage;
+    var l = s.getItem('efl-lang') || s.getItem('lf-site-lang');
+    if (l === 'en' || l === 'es') { d.lang = l; if (!s.getItem('efl-lang')) { s.setItem('efl-lang', l); } }
+  } catch (e) { /* storage closed */ }
+  var v = new URLSearchParams(location.search).get('view');
+  if (v && v !== 'dashboard') { d.classList.add('efl-inside'); }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="about.html#content"><span data-lang="es" lang="es">Ir al contenido</span><span data-lang="en" lang="en">Skip to content</span></a>
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="36" height="36">English Fluency Lab <small>Beta 1.0</small></a>
+    <nav class="site-nav" aria-label="Sitio" data-label-es="Sitio" data-label-en="Site">
+      <a href="./"><span data-lang="es" lang="es">Curso</span><span data-lang="en" lang="en">Course</span></a>
+      <a href="about.html" aria-current="page"><span data-lang="es" lang="es">Proyecto</span><span data-lang="en" lang="en">About</span></a>
+      <a href="https://github.com/Laverde97/english-fluency-lab">GitHub</a>
+      <button type="button" class="lang" data-testid="lang" aria-label="EN: switch to English">EN</button>
+    </nav>
+  </div>
+</header>
+<main class="page" id="content">
+<article class="prose" data-lang="es" lang="es">
+<h1>Sobre el proyecto</h1>
+<p>English Fluency Lab es un curso de inglés gratuito e interactivo para hispanohablantes, del nivel A1 al C1. Da prioridad a hablar y escuchar, y ayuda a recordar con repaso espaciado.</p>
+<p class="note"><strong>Beta 1.0.</strong> Ningún docente cualificado ha revisado todavía el contenido, los niveles ni los exámenes. No hay resultados medidos con estudiantes reales y el curso no certifica nada.</p>
+<h2>Qué ofrece</h2>
+<ul><li>130 lecciones y 26 retos semanales, en cinco niveles.</li><li>36 vídeos oficiales de VOA Learning English y TED, en el reproductor de cada editor.</li><li>Un diagnóstico y cinco exámenes con dos formas cada uno.</li><li>Repaso adaptado a 15, 30 o 60 minutos al día.</li><li>Inglés académico y profesional en los niveles intermedios y avanzados.</li></ul>
+<h2>Quién lo hace</h2>
+<p><strong>Juan Sebastián Laverde Chunza</strong>, fundador y desarrollador. Su trabajo académico está en <a href="https://laverde97.github.io/latent-frontiers/">Latent Frontiers</a>, la web donde nació este curso. Contacto: <a href="https://www.linkedin.com/in/sebastian-analytics">LinkedIn</a> y <a href="https://github.com/Laverde97">GitHub</a>.</p>
+<h2>Cómo se hizo</h2>
+<p>El contenido se escribió con ayuda de inteligencia artificial, bajo la dirección del autor. Se comprobó con pruebas automáticas y revisiones independientes hechas también con IA. Los <a href="https://github.com/Laverde97/english-fluency-lab/blob/main/docs/audit/FINDINGS.md">resultados y las dudas abiertas</a> son públicos.</p>
+<h2>Si estudiabas en la dirección anterior</h2>
+<p>Tu progreso sigue aquí si usas el mismo navegador y el mismo dispositivo: las dos direcciones comparten los datos. No tienes que importar nada. En <a href="./?view=settings">Ajustes</a> puedes exportar tu progreso y, si ya tenías, descargar la copia que guardamos antes de tu primera visita.</p>
+<h2>Participa</h2>
+<p>Puedes <a href="https://github.com/Laverde97/english-fluency-lab/issues/new?template=content-error.yml">avisar de un error</a> o <a href="https://github.com/Laverde97/english-fluency-lab/issues/new?template=teacher-review.yml">ofrecerte para revisar una semana</a> si enseñas inglés. El código, la documentación y la hoja de ruta están en <a href="https://github.com/Laverde97/english-fluency-lab">GitHub</a>.</p>
+</article>
+<article class="prose" data-lang="en" lang="en">
+<h1>About the project</h1>
+<p>English Fluency Lab is a free, interactive English course for Spanish speakers, from A1 to C1. It gives priority to speaking and listening, and helps learners remember through spaced review.</p>
+<p class="note"><strong>Beta 1.0.</strong> No qualified teacher has reviewed the content, the levels or the exams yet. There are no measured results from real students, and the course certifies nothing.</p>
+<h2>What it offers</h2>
+<ul><li>130 lessons and 26 weekly challenges, across five levels.</li><li>36 official videos from VOA Learning English and TED, in each publisher's own player.</li><li>A diagnostic and five exams with two forms each.</li><li>Review adapted to 15, 30 or 60 minutes a day.</li><li>Academic and professional English at intermediate and advanced levels.</li></ul>
+<h2>Who makes it</h2>
+<p><strong>Juan Sebastián Laverde Chunza</strong>, founder and developer. The author's academic work is at <a href="https://laverde97.github.io/latent-frontiers/">Latent Frontiers</a>, the website where this course began. Contact: <a href="https://www.linkedin.com/in/sebastian-analytics">LinkedIn</a> and <a href="https://github.com/Laverde97">GitHub</a>.</p>
+<h2>How it was made</h2>
+<p>The content was written with the assistance of artificial intelligence, under the author's direction. It was checked with automated tests and with independent reviews that were also made with AI. The <a href="https://github.com/Laverde97/english-fluency-lab/blob/main/docs/audit/FINDINGS.md">findings and open questions</a> are public.</p>
+<h2>If you studied at the earlier address</h2>
+<p>Your progress is still here if you use the same browser on the same device: both addresses share the data. You don't need to import anything. In <a href="./?view=settings">Settings</a> you can export your progress and, if you already had some, download the copy that we kept before your first visit.</p>
+<h2>Take part</h2>
+<p>You can <a href="https://github.com/Laverde97/english-fluency-lab/issues/new?template=content-error.yml">report a mistake</a> or, if you teach English, <a href="https://github.com/Laverde97/english-fluency-lab/issues/new?template=teacher-review.yml">offer to review a week</a>. The code, the documentation and the roadmap are on <a href="https://github.com/Laverde97/english-fluency-lab">GitHub</a>.</p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__in">
+    <div>
+      <p>© 2026 Juan Sebastián Laverde Chunza · <span data-lang="es" lang="es">Fundador y desarrollador</span><span data-lang="en" lang="en">Founder and developer</span></p>
+      <p><span data-lang="es" lang="es">Contenido</span><span data-lang="en" lang="en">Content</span>: <a href="licences.html">CC BY-NC-SA 4.0</a> · <span data-lang="es" lang="es">Software</span><span data-lang="en" lang="en">Software</span>: <a href="licences.html">MIT</a></p>
+    </div>
+    <ul>
+      <li><a href="about.html"><span data-lang="es" lang="es">Proyecto</span><span data-lang="en" lang="en">About</span></a></li>
+      <li><a href="privacy.html"><span data-lang="es" lang="es">Privacidad</span><span data-lang="en" lang="en">Privacy</span></a></li>
+      <li><a href="licences.html"><span data-lang="es" lang="es">Licencias</span><span data-lang="en" lang="en">Licences</span></a></li>
+      <li><a href="https://github.com/Laverde97/english-fluency-lab/issues/new?template=content-error.yml"><span data-lang="es" lang="es">Avisar de un error</span><span data-lang="en" lang="en">Report a mistake</span></a></li>
+      <li><a href="https://laverde97.github.io/latent-frontiers/"><span data-lang="es" lang="es">Web académica del autor</span><span data-lang="en" lang="en">Author's academic website</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Fluency Lab: aprende inglés de A1 a C1</title>
+<meta name="description" content="Curso de inglés gratuito e interactivo para hispanohablantes, de A1 a C1, centrado en hablar y escuchar. Funciona en el navegador, sin cuenta. Beta 1.0.">
+<meta name="author" content="Juan Sebastián Laverde Chunza">
+<meta name="theme-color" content="#0B6E69">
+<link rel="canonical" href="https://laverde97.github.io/english-fluency-lab/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Fluency Lab">
+<meta property="og:title" content="English Fluency Lab: aprende inglés de A1 a C1">
+<meta property="og:description" content="Curso de inglés gratuito e interactivo para hispanohablantes, de A1 a C1, centrado en hablar y escuchar. Funciona en el navegador, sin cuenta. Beta 1.0.">
+<meta property="og:url" content="https://laverde97.github.io/english-fluency-lab/">
+<meta property="og:image" content="https://laverde97.github.io/english-fluency-lab/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="English Fluency Lab: learn English from A1 to C1. Beta 1.0">
+<meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="app/styles/efl.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"English Fluency Lab","url":"https://laverde97.github.io/english-fluency-lab/","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","softwareVersion":"1.0.0-beta.1","isAccessibleForFree":true,"inLanguage":["es","en"],"description":"Interactive English course for Spanish speakers, from A1 to C1. Experimental beta, pending review by a qualified teacher.","author":{"@type":"Person","name":"Juan Sebastián Laverde Chunza","url":"https://laverde97.github.io/latent-frontiers/"},"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/"}
+</script>
+<script>
+/* before the first paint: the stored language (the first time, the one chosen
+   on the author's site, where the course used to live) and the inner layout */
+(function () {
+  var d = document.documentElement;
+  try {
+    var s = window.localStorage;
+    var l = s.getItem('efl-lang') || s.getItem('lf-site-lang');
+    if (l === 'en' || l === 'es') { d.lang = l; if (!s.getItem('efl-lang')) { s.setItem('efl-lang', l); } }
+  } catch (e) { /* storage closed */ }
+  var v = new URLSearchParams(location.search).get('view');
+  if (v && v !== 'dashboard') { d.classList.add('efl-inside'); }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content"><span data-lang="es" lang="es">Ir al contenido</span><span data-lang="en" lang="en">Skip to content</span></a>
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="36" height="36">English Fluency Lab <small>Beta 1.0</small></a>
+    <nav class="site-nav" aria-label="Sitio" data-label-es="Sitio" data-label-en="Site">
+      <a href="./" aria-current="page"><span data-lang="es" lang="es">Curso</span><span data-lang="en" lang="en">Course</span></a>
+      <a href="about.html"><span data-lang="es" lang="es">Proyecto</span><span data-lang="en" lang="en">About</span></a>
+      <a href="https://github.com/Laverde97/english-fluency-lab">GitHub</a>
+      <button type="button" class="lang" data-testid="lang" aria-label="EN: switch to English">EN</button>
+    </nav>
+  </div>
+</header>
+<main class="page" id="content">
+<section class="efl-hero">
+  <div class="efl-hero__text">
+    <h1 class="efl-hero__title" lang="en">Learn English from A1 to C1</h1>
+    <p class="efl-hero__motto" lang="en">Listen more. Speak every day. Think in English. Communicate confidently.</p>
+    <p class="efl-hero__lead" data-lang="es" lang="es">Una ruta de 26 semanas para hispanohablantes de Latinoamérica, centrada en <strong>hablar y escuchar</strong> desde el primer día. Es gratis y funciona en tu navegador, sin cuenta: tu progreso se queda en este dispositivo. El calendario es orientativo: avanzar de nivel depende de lo que demuestres, no de las semanas transcurridas.</p>
+    <p class="efl-hero__lead" data-lang="en" lang="en">A 26-week path for Spanish speakers from Latin America, centred on <strong>speaking and listening</strong> from day one. It is free and runs in your browser, with no account: your progress stays on this device. The calendar is a guide: moving up a level depends on what you demonstrate, not on the weeks that have passed.</p>
+  </div>
+  <ol class="levels" aria-label="Niveles" data-label-es="Niveles" data-label-en="Levels">
+    <li style="--h:48%"><a href="?view=path"><strong>A1</strong><span data-lang="es" lang="es">Semanas <span class="nw">1–4</span></span><span data-lang="en" lang="en">Weeks <span class="nw">1–4</span></span></a></li>
+    <li style="--h:60%"><a href="?view=path"><strong>A2</strong><span data-lang="es" lang="es">Semanas <span class="nw">5–8</span></span><span data-lang="en" lang="en">Weeks <span class="nw">5–8</span></span></a></li>
+    <li style="--h:73%"><a href="?view=path"><strong>B1</strong><span data-lang="es" lang="es">Semanas <span class="nw">9–14</span></span><span data-lang="en" lang="en">Weeks <span class="nw">9–14</span></span></a></li>
+    <li style="--h:86%"><a href="?view=path"><strong>B2</strong><span data-lang="es" lang="es">Semanas <span class="nw">15–20</span></span><span data-lang="en" lang="en">Weeks <span class="nw">15–20</span></span></a></li>
+    <li style="--h:100%"><a href="?view=path"><strong>C1</strong><span data-lang="es" lang="es">Semanas <span class="nw">21–26</span></span><span data-lang="en" lang="en">Weeks <span class="nw">21–26</span></span></a></li>
+  </ol>
+  <p class="efl-hero__beta" data-lang="es" lang="es" role="note"><strong>Beta 1.0, educativa y experimental.</strong> El curso completo está abierto, pero todavía no lo ha revisado ningún docente. Se escribió con ayuda de IA y puede tener errores. Salvo en los vídeos, las voces son sintéticas. Los exámenes son orientativos: no certifican tu nivel. Es gratis, y tus avisos de errores ayudan a mejorarlo.</p>
+  <p class="efl-hero__beta" data-lang="en" lang="en" role="note"><strong>Beta 1.0, educational and experimental.</strong> The whole course is open, but no teacher has reviewed it yet. It was written with AI assistance and may contain mistakes. Except in the videos, the voices are synthetic. The exams are indicative: they don't certify your level. It is free, and your reports help to improve it.</p>
+</section>
+<div id="efl-app">
+  <noscript><p>English Fluency Lab necesita JavaScript activado. / <span lang="en">English Fluency Lab needs JavaScript enabled.</span></p></noscript>
+</div>
+<script type="module" src="app/main.js"></script>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__in">
+    <div>
+      <p>© 2026 Juan Sebastián Laverde Chunza · <span data-lang="es" lang="es">Fundador y desarrollador</span><span data-lang="en" lang="en">Founder and developer</span></p>
+      <p><span data-lang="es" lang="es">Contenido</span><span data-lang="en" lang="en">Content</span>: <a href="licences.html">CC BY-NC-SA 4.0</a> · <span data-lang="es" lang="es">Software</span><span data-lang="en" lang="en">Software</span>: <a href="licences.html">MIT</a></p>
+    </div>
+    <ul>
+      <li><a href="about.html"><span data-lang="es" lang="es">Proyecto</span><span data-lang="en" lang="en">About</span></a></li>
+      <li><a href="privacy.html"><span data-lang="es" lang="es">Privacidad</span><span data-lang="en" lang="en">Privacy</span></a></li>
+      <li><a href="licences.html"><span data-lang="es" lang="es">Licencias</span><span data-lang="en" lang="en">Licences</span></a></li>
+      <li><a href="https://github.com/Laverde97/english-fluency-lab/issues/new?template=content-error.yml"><span data-lang="es" lang="es">Avisar de un error</span><span data-lang="en" lang="en">Report a mistake</span></a></li>
+      <li><a href="https://laverde97.github.io/latent-frontiers/"><span data-lang="es" lang="es">Web académica del autor</span><span data-lang="en" lang="en">Author's academic website</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>
