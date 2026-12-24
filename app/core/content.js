@@ -2,7 +2,7 @@
    content.js — loading and validating educational content (JSON).
 
    validateLesson / validateCurriculum are pure and shared with the Node
-   validator (english/_tests/validate-content.js), so the same rules run
+   validator (tests/validate-content.js), so the same rules run
    in CI and in the browser.
    ========================================================================= */
 

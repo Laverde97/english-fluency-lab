@@ -3,7 +3,8 @@
 
    Wires the store, content, practice timer, i18n and a small query-string
    router (?view=lesson&id=w01-l1). Query strings are used instead of
-   "#/routes" so Quarto's own anchor handling is never confused.
+   "#/routes", so page anchors keep their normal meaning and every address
+   of the earlier site (/latent-frontiers/english/?view=…) works here too.
    ========================================================================= */
 
 import { h, clear, setLiveRegion, announce } from './ui/dom.js';
@@ -11,6 +12,7 @@ import { t, getLang, onLangChange, missingKeys } from './i18n.js';
 import { Store, addPracticeMinutes, safeLocalStorage } from './core/store.js';
 import { mergeStates } from './core/sync.js';
 import { ProfileRegistry, profileStorageKey } from './core/profiles.js';
+import { keepFirstCopy } from './core/safeguard.js';
 import { AuthService } from './account/auth.js';
 import { AccountController } from './account/controller.js';
 import { ACCOUNT_CONFIG } from './config.js';
@@ -42,7 +44,7 @@ const VIEWS = {
   settings: renderSettings,
   account: renderAccount
 };
-const REPORT_URL = 'https://github.com/Laverde97/latent-frontiers/issues/new?title=English%20Fluency%20Lab%3A%20';
+const REPORT_URL = 'https://github.com/Laverde97/english-fluency-lab/issues/new?template=content-error.yml';
 const NAV = ['dashboard', 'path', 'cinema', 'speaking', 'listening', 'vocab', 'readwrite', 'assess', 'progress', 'settings'];
 
 async function loadData() {
@@ -116,6 +118,8 @@ function readRoute() {
 async function boot(container) {
   /* local profile (guest mode): each profile has its own storage key */
   const ls = safeLocalStorage();
+  /* one untouched copy of what the earlier address of the course saved */
+  const firstCopy = ls.persistent ? keepFirstCopy(ls.storage) : 'nothing';
   const profiles = new ProfileRegistry(ls.storage);
   /* several tabs of the same profile cooperate: every write is read →
      merge → write under a Web Lock, and other tabs' writes are merged in */
@@ -188,6 +192,7 @@ async function boot(container) {
     auth,
     account,
     profileId: profiles.activeId(),
+    storage: ls.storage,
     reloadApp,
     switchProfile(id) { profiles.setActive(id); reloadApp(); },
     data,
@@ -235,6 +240,7 @@ async function boot(container) {
     clear(notices);
     if (store.notice === 'corrupt') { notices.append(h('p', { class: 'efl-notice efl-notice--warn', role: 'alert' }, t('notice.corrupt'))); }
     if (store.notice === 'migrated') { notices.append(h('p', { class: 'efl-notice' }, t('notice.migrated'))); }
+    if (firstCopy === 'failed') { notices.append(h('p', { class: 'efl-notice efl-notice--warn', 'data-testid': 'copy-failed' }, t('notice.copyFailed'))); }
     if (!store.persistent) { notices.append(h('p', { class: 'efl-notice efl-notice--warn' }, t('set.notPersistent'))); }
     if (store.saveError) { notices.append(h('p', { class: 'efl-notice efl-notice--warn', role: 'alert' }, t('notice.saveError'))); }
   };
@@ -242,7 +248,7 @@ async function boot(container) {
   async function render(moveFocus) {
     const token = ++renderToken;
     timer.flush();
-    /* the page header would fill the screen before every activity (index.qmd sets it before the first paint) */
+    /* the page header would fill the screen before every activity (index.html sets it before the first paint) */
     document.documentElement.classList.toggle('efl-inside', route.view !== 'dashboard');
     timer.setPaused(NON_STUDY_VIEWS.has(route.view));
     drawNav();
@@ -268,7 +274,7 @@ async function boot(container) {
     }
     firstRender = false;
     const label = route.view === 'account' ? t('acc.title') : t(`nav.${route.view === 'lesson' ? 'path' : route.view}`);
-    document.title = `${label} · English Fluency Lab · Latent Frontiers`;
+    document.title = `${label} · English Fluency Lab`;
     announce(label);
   }
 

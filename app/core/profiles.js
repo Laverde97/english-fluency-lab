@@ -36,9 +36,30 @@ function newId() {
 }
 
 export class ProfileRegistry {
+  /* Several tabs, and the earlier address of the course, share this list.
+     Every change starts from the stored list, so no tab drops a profile that
+     another one has just created. `current` is the profile THIS tab uses: it
+     does not follow a change made elsewhere until the page is loaded again. */
   constructor(storage) {
     this.storage = storage;
     this.data = this.read();
+    this.current = this.data.active;
+    if (this.recover()) { this.write(); }
+  }
+
+  refresh() {
+    this.data = this.read();
+    if (!this.data.list.some((p) => p.id === this.current)) { this.current = DEFAULT_PROFILE_ID; }
+  }
+
+  /* progress without an entry in the list: an old tab overwrote the list */
+  recover() {
+    const s = this.storage;
+    if (!s || typeof s.key !== 'function') { return 0; }
+    const known = new Set(this.data.list.map((p) => p.id));
+    const lost = Array.from({ length: s.length }, (_, i) => /^efl-progress:(p-[0-9a-f]{12})$/.exec(s.key(i) || '')).filter((m) => m && !known.has(m[1])).map((m) => m[1]);
+    lost.forEach((id) => this.data.list.push({ id, name: `Recuperado ${id.slice(-4)}`, createdAt: new Date().toISOString() }));
+    return lost.length;
   }
 
   read() {
@@ -60,11 +81,12 @@ export class ProfileRegistry {
   }
 
   list() { return this.data.list.map((p) => ({ ...p })); }
-  activeId() { return this.data.active; }
-  active() { return { ...this.data.list.find((p) => p.id === this.data.active) }; }
+  activeId() { return this.current; }
+  active() { return { ...this.data.list.find((p) => p.id === this.current) }; }
   get(id) { const p = this.data.list.find((x) => x.id === id); return p ? { ...p } : null; }
 
   create(name) {
+    this.refresh();
     const p = { id: newId(), name: cleanName(name), createdAt: new Date().toISOString() };
     this.data.list.push(p);
     this.write();
@@ -72,6 +94,7 @@ export class ProfileRegistry {
   }
 
   rename(id, name) {
+    this.refresh();
     const p = this.data.list.find((x) => x.id === id);
     if (!p) { throw new Error('unknown-profile'); }
     p.name = cleanName(name);
@@ -79,8 +102,10 @@ export class ProfileRegistry {
   }
 
   setActive(id) {
+    this.refresh();
     if (!this.get(id)) { throw new Error('unknown-profile'); }
     this.data.active = id;
+    this.current = id;
     this.write();
   }
 
@@ -88,9 +113,11 @@ export class ProfileRegistry {
      removed (it can be reset from Settings). */
   remove(id) {
     if (id === DEFAULT_PROFILE_ID) { throw new Error('cannot-remove-default'); }
+    this.refresh();
     if (!this.get(id)) { throw new Error('unknown-profile'); }
     this.data.list = this.data.list.filter((p) => p.id !== id);
     if (this.data.active === id) { this.data.active = DEFAULT_PROFILE_ID; }
+    if (this.current === id) { this.current = DEFAULT_PROFILE_ID; }
     try {
       this.storage.removeItem(profileStorageKey(id));
       this.storage.removeItem(syncMetaKey(id));
@@ -100,6 +127,7 @@ export class ProfileRegistry {
 
   /* account link: { userId, email } or null */
   link(id, account) {
+    this.refresh();
     const p = this.data.list.find((x) => x.id === id);
     if (!p) { throw new Error('unknown-profile'); }
     if (account) {

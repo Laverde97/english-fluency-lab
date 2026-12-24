@@ -1,11 +1,9 @@
 /* =========================================================================
    i18n.js — interface strings (ES/EN).
 
-   The interface language follows Latent Frontiers' site-wide ES/EN toggle
-   (assets/js/lang-toggle.js), which sets <html lang> and stores the choice
-   in localStorage['lf-site-lang']. We observe <html lang> instead of adding
-   [data-lang] blocks, because the site script hides every [data-lang]
-   element that doesn't match. Pedagogical Spanish support inside lessons
+   The ES/EN button of the header (assets/site.js) sets <html lang> and
+   stores the choice in localStorage['efl-lang']. The application observes
+   <html lang>. Pedagogical Spanish support inside lessons
    is a separate setting (settings.esSupport).
    ========================================================================= */
 
@@ -366,7 +364,9 @@ const DICT = {
     'set.notPersistent': 'Este navegador no permite guardar datos (¿modo privado?). Tu progreso se perderá al cerrar la página.',
     'set.export': 'Exportar progreso (JSON)', 'set.import': 'Importar progreso:', 'set.importError': 'Archivo no válido: {errors}',
     'set.importConfirm': 'Esto reemplazará tu progreso actual por el del archivo. ¿Continuar?', 'set.imported': 'Progreso importado.',
-    'set.reset': 'Borrar todo mi progreso', 'set.resetConfirm': '¿Seguro? Se borrará todo tu progreso en este navegador. Exporta antes si quieres conservarlo.', 'set.resetDone': 'Progreso borrado.',
+    'set.reset': 'Borrar todo mi progreso', 'set.resetConfirm': '¿Seguro? Se borrará todo tu progreso en este navegador, también en la dirección anterior del curso (Latent Frontiers), porque comparten los datos. Exporta antes si quieres conservarlo.',
+    'set.copyTitle': 'Copia de tu progreso anterior', 'set.copyText': 'Guardamos una copia de este perfil tal como estaba el {date}, antes de usarlo en esta web por primera vez. No se modifica nunca.', 'set.copyDownload': 'Descargar la copia', 'set.copyRestore': 'Volver a esa copia', 'set.copyConfirm': 'Tu progreso volverá a como estaba en esa fecha. Antes guardaremos lo que tienes ahora. ¿Continuar?', 'set.copyRestored': 'Copia restaurada. Lo que tenías antes quedó guardado en este navegador.', 'set.copyNoSpace': 'No hay espacio para guardar tu progreso actual, así que no cambiamos nada. Exporta tu progreso e inténtalo de nuevo.',
+    'notice.copyFailed': 'No pudimos guardar una copia de seguridad de tu progreso anterior: no queda espacio en el navegador. Tu progreso sigue aquí. Para mayor seguridad, expórtalo en Ajustes.', 'set.resetDone': 'Progreso borrado.',
     'set.noSync': 'Sin cuenta no hay sincronización entre dispositivos: usa exportar/importar, o activa una cuenta personal en «Cuenta y perfiles».', 'set.saved': 'Guardado',
     "acc.title": "Cuenta y perfiles",
     "acc.guest": "invitado",
@@ -1059,7 +1059,9 @@ const DICT = {
     'set.notPersistent': 'This browser does not allow saving data (private mode?). Your progress will be lost when you close the page.',
     'set.export': 'Export progress (JSON)', 'set.import': 'Import progress:', 'set.importError': 'Invalid file: {errors}',
     'set.importConfirm': 'This will replace your current progress with the file’s. Continue?', 'set.imported': 'Progress imported.',
-    'set.reset': 'Delete all my progress', 'set.resetConfirm': 'Are you sure? All progress in this browser will be deleted. Export first if you want to keep it.', 'set.resetDone': 'Progress deleted.',
+    'set.reset': 'Delete all my progress', 'set.resetConfirm': 'Are you sure? All progress in this browser will be deleted, also at the earlier address of the course (Latent Frontiers), because they share the data. Export first if you want to keep it.',
+    'set.copyTitle': 'Copy of your earlier progress', 'set.copyText': 'We keep a copy of this profile as it was on {date}, before you used it on this website for the first time. It never changes.', 'set.copyDownload': 'Download the copy', 'set.copyRestore': 'Go back to that copy', 'set.copyConfirm': 'Your progress will go back to how it was on that date. We will save what you have now first. Continue?', 'set.copyRestored': 'Copy restored. What you had before is saved in this browser.', 'set.copyNoSpace': 'There is no space to save your current progress, so nothing was changed. Export your progress and try again.',
+    'notice.copyFailed': 'We could not keep a safety copy of your earlier progress: the browser has no space left. Your progress is still here. To be safe, export it in Settings.', 'set.resetDone': 'Progress deleted.',
     'set.noSync': 'Without an account there is no sync between devices: use export/import, or turn on a personal account in “Account & profiles”.', 'set.saved': 'Saved',
     "acc.title": "Account & profiles",
     "acc.guest": "guest",
@@ -1401,7 +1403,7 @@ const DICT = {
 export function getLang() {
   const l = document.documentElement.getAttribute('lang');
   if (l === 'en' || l === 'es') { return l; }
-  try { const s = localStorage.getItem('lf-site-lang'); if (s === 'en' || s === 'es') { return s; } } catch (e) { /* ignore */ }
+  try { const s = localStorage.getItem('efl-lang'); if (s === 'en' || s === 'es') { return s; } } catch (e) { /* ignore */ }
   return 'es';
 }
 

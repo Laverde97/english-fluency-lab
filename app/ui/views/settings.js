@@ -9,6 +9,7 @@ import { recordingSupported } from '../../audio/recorder.js';
 import { asrSupported } from '../../audio/asr.js';
 import { countRecordings, deleteAllRecordings } from '../../audio/recording-db.js';
 import { exportState, importState } from '../../core/store.js';
+import { firstCopyOf, exportFirstCopy, restoreFirstCopy } from '../../core/safeguard.js';
 import { STUDY_MODES, weeklyGoalMinutes, weeksToHours, C1_HOURS_ORIENTATION } from '../../core/time.js';
 import { RATES } from '../components/audio.js';
 import { audioCheck } from '../components/audio-check.js';
@@ -16,6 +17,13 @@ import { audioCheck } from '../components/audio-check.js';
 function field(label, control, help) {
   const id = control.id || (control.id = nextId('s'));
   return h('div', { class: 'efl-field' }, h('label', { for: id }, label), control, help ? h('p', { class: 'efl-small efl-muted' }, help) : null);
+}
+
+function saveFile(text, name) {
+  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
 export async function renderSettings(ctx, params = {}) {
@@ -91,11 +99,7 @@ export async function renderSettings(ctx, params = {}) {
     !ctx.store.persistent ? h('p', { class: 'efl-notice efl-notice--warn' }, t('set.notPersistent')) : null);
   const exp = h('button', { type: 'button', class: 'efl-btn', 'data-testid': 'export' }, '⤓ ', t('set.export'));
   exp.addEventListener('click', () => {
-    const blob = new Blob([exportState(ctx.store.state)], { type: 'application/json' });
-    const a = h('a', { href: URL.createObjectURL(blob), download: `english-fluency-lab-${new Date().toISOString().slice(0, 10)}.json` });
-    document.body.append(a);
-    a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    saveFile(exportState(ctx.store.state), `english-fluency-lab-${new Date().toISOString().slice(0, 10)}.json`);
   });
   const fileIn = h('input', { type: 'file', accept: 'application/json,.json', id: nextId('imp'), 'data-testid': 'import-file' });
   const msg = h('p', { 'aria-live': 'polite', class: 'efl-small' });
@@ -120,5 +124,22 @@ export async function renderSettings(ctx, params = {}) {
   dataSec.append(h('div', { class: 'efl-row efl-row--wrap' }, exp, h('span', null, h('label', { for: fileIn.id }, `${t('set.import')} `), fileIn), reset), msg,
     h('p', { class: 'efl-small efl-muted' }, t('set.noSync')));
   root.append(dataSec);
+
+  /* the copy made before the first use of this website */
+  const first = firstCopyOf(ctx.storage, ctx.profileId);
+  if (first) {
+    const say = h('p', { 'aria-live': 'polite', class: 'efl-small', 'data-testid': 'copy-msg' });
+    const down = h('button', { type: 'button', class: 'efl-btn', 'data-testid': 'copy-download' }, '⤓ ', t('set.copyDownload'));
+    down.addEventListener('click', () => saveFile(exportFirstCopy(ctx.storage, ctx.profileId), `english-fluency-lab-copy-${first.savedAt.slice(0, 10)}.json`));
+    const back = h('button', { type: 'button', class: 'efl-btn', 'data-testid': 'copy-restore' }, t('set.copyRestore'));
+    back.addEventListener('click', () => {
+      if (!window.confirm(t('set.copyConfirm'))) { return; }
+      const res = restoreFirstCopy(ctx.storage, ctx.store, ctx.profileId);
+      say.className = `${res.ok ? 'efl-ok' : 'efl-bad'} efl-small`;
+      say.textContent = t(res.ok ? 'set.copyRestored' : 'set.copyNoSpace');
+    });
+    root.append(h('section', { class: 'efl-card efl-card--wide', 'data-testid': 'first-copy' }, h('h3', { class: 'efl-h3' }, t('set.copyTitle')),
+      h('p', { class: 'efl-small' }, t('set.copyText', { date: first.savedAt.slice(0, 10) })), h('div', { class: 'efl-row efl-row--wrap' }, down, back), say));
+  }
   return root;
 }
