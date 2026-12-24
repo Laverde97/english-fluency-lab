@@ -368,6 +368,9 @@ export function safeLocalStorage() {
    update() changes memory immediately; with locks, persistence happens a
    few milliseconds later (coalesced). flushed() resolves when written;
    flushNow() writes synchronously (used on pagehide). */
+/* time for the other tabs to receive a replacement */
+const REPLACE_HOLD_MS = 150;
+
 export class Store {
   /* key: storage key of the active local profile (default profile keeps
      the original 'efl-progress' key, so existing progress is untouched). */
@@ -430,6 +433,7 @@ export class Store {
   /* fold the stored copy into memory. Returns { changed, stored }:
      changed = memory changed; stored = the parsed stored state (or null) */
   absorb() {
+    if (this.replacing) { return { changed: false, stored: null }; }
     const raw = this.readRaw();
     const epoch = this.readEpoch();
     if (epoch !== this.epoch) {
@@ -506,12 +510,30 @@ export class Store {
     this.state = newState;
     if (this.merge && !force) { this.save(); this.emit(); return; }
     this.state.updatedAt = new Date().toISOString();
-    if (this.merge) {
-      this.epoch = newId();
-      try { this.storage.setItem(this.epochKey, this.epoch); } catch (e) { /* ignore */ }
-    }
-    this.writeRaw();
+    this.writeReplacement();
+    if (this.merge && this.locks) { this.confirmReplacement(); }
     this.emit();
+  }
+
+  /* the document first: a tab that sees the new epoch must find it there */
+  writeReplacement() {
+    this.writeRaw();
+    if (!this.merge) { return; }
+    this.epoch = newId();
+    try { this.storage.setItem(this.epochKey, this.epoch); } catch (e) { /* ignore */ }
+  }
+
+  /* Another tab may be writing at the same moment, and would mix the old
+     progress with the new one. So the replacement is written again when
+     nobody else can write, and the lock is kept until the other tabs have
+     received it. Tabs of the earlier site use the same lock. */
+  confirmReplacement() {
+    this.replacing = (this.replacing || 0) + 1;
+    this.inflight = this.locks.request(`efl-store:${this.key}`, { mode: 'exclusive' }, async () => {
+      this.writeReplacement();
+      await new Promise((r) => { setTimeout(r, REPLACE_HOLD_MS); });
+      this.replacing -= 1;
+    }).catch((e) => { this.replacing -= 1; this.saveError = e; });
   }
 
   reset() {
